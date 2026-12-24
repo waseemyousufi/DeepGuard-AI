@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/**
+!engine.py
+!run.json
+!models/
+!models/**
+!reports/
+!reports/**
+!data/
+!data/**
+**/__pycache__/
+**/*.pyc

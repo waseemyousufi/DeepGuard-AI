@@ -1,0 +1,10 @@
+# Scoring dependencies match run.json. Use the CPU wheel on Linux.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu ; sys_platform == "linux"
+torch==2.14.1 ; sys_platform != "linux"
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+Django==5.2.20
+djangorestframework==3.18.3
+gunicorn==27.0.1

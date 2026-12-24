@@ -1,0 +1,19 @@
+{
+  "primary": "DNN",
+  "versions": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cpu",
+    "sklearn": "1.6.1",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "matplotlib": "3.10.0"
+  },
+  "seed": 42,
+  "epochs": 15,
+  "batch_size": 64,
+  "training_url": "https://raw.githubusercontent.com/Jash-2000/Machine-Learning-Projects/011b60a7018a22f99f84262ba256f0c78fc824cf/UNSW-Network_Packet_Classification/UNSW_NB15_training-set.csv",
+  "test_url": "https://raw.githubusercontent.com/Jash-2000/Machine-Learning-Projects/011b60a7018a22f99f84262ba256f0c78fc824cf/UNSW-Network_Packet_Classification/UNSW_NB15_testing-set.csv",
+  "validation_rows": 35069,
+  "alert_limit": 0.05,
+  "block_limit": 0.01
+}
