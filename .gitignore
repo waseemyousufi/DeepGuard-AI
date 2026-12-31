@@ -82,7 +82,7 @@ test-results/
 blob-report/
 /frontend/AGENTS.md
 
-# Restore the local artifact bundle as documented in README.md.
+# Keep the tracked research files. Ignore additional datasets, weights and exports.
 /data/
 /models/
 /reports/

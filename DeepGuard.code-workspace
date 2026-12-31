@@ -1,0 +1,77 @@
+{
+  "folders": [
+    {
+      "name": "01   Project guide, scoring and Streamlit",
+      "path": "."
+    },
+    {
+      "name": "02   Paper, slides and reading guides",
+      "path": "docs"
+    },
+    {
+      "name": "03   Evaluation reports",
+      "path": "reports"
+    },
+    {
+      "name": "04   Replay notebook",
+      "path": "notebook"
+    },
+    {
+      "name": "05   Recorded flows",
+      "path": "data"
+    },
+    {
+      "name": "06   Trained models",
+      "path": "models"
+    },
+    {
+      "name": "07   Django API",
+      "path": "backend"
+    },
+    {
+      "name": "08   Next.js dashboard",
+      "path": "frontend"
+    },
+    {
+      "name": "09   Prediction comparison",
+      "path": "verification"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "docs": true,
+      "reports": true,
+      "notebook": true,
+      "data": true,
+      "models": true,
+      "backend": true,
+      "frontend": true,
+      "verification": true,
+      "**/__pycache__": true,
+      "**/.pytest_cache": true,
+      "**/.ipynb_checkpoints": true,
+      "**/.venv*": true,
+      "**/venv": true,
+      "**/.tools": true,
+      "**/.aws": true,
+      "**/.agents": true,
+      "**/.codex": true,
+      "**/.next": true,
+      "**/node_modules": true,
+      "**/test-results": true,
+      "**/playwright-report": true,
+      "**/*.tsbuildinfo": true,
+      "**/next-env.d.ts": true
+    },
+    "explorer.fileNesting.enabled": true,
+    "explorer.fileNesting.expand": false,
+    "explorer.fileNesting.patterns": {
+      "app.py": "views.py, design.css, requirements.txt",
+      "engine.py": "run.json, preserved.sha256",
+      "package.json": "package-lock.json",
+      "requirements.in": "requirements.txt",
+      "docker-compose.yml": ".dockerignore, .python-version"
+    },
+    "explorer.compactFolders": false
+  }
+}
