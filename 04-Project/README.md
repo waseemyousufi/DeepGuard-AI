@@ -15,8 +15,6 @@ Start with the paper or slides. The first two guides and the saved notebook outp
 | 3 | [Dashboard walkthrough](docs/guides/03-demo.md) | How to follow flow 254 from slide 13 through the dashboard and compare the three decisions |
 | 4 | [Implementation and tests](docs/guides/04-code-and-tests.md) | How both dashboards use the same Python engine and how to verify prediction parity |
 
-In VS Code, open [DeepGuard.code-workspace](DeepGuard.code-workspace) for a numbered Explorer view. It groups the project by purpose and hides local environments, downloaded dependencies and caches.
-
 ## Research paper
 
 M. Waseem Yousufi, [*Evaluating DeepGuard’s Intrusion Detection Thresholds on UNSW-NB15*](docs/DeepGuard-IEEE-Revised-Title.pdf), Afghan International Islamic University, 16 December 2026. The paper is nine pages long.
