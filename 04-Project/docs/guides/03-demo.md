@@ -40,7 +40,7 @@ docker compose down
 
 ## Follow one flow through the dashboard
 
-1. Under **Overview**, choose the **12-flow sample**, keep **DNN** selected and enter flow ID **254**. The saved DNN scores this flow at 0.768059. It exceeds T1 (0.705453) and stays below T2 (0.879894), so the decision is **Review**. Slide 13 shows the earlier run, which scored the same flow at 0.786826 and also selected Review.
+1. Under **Overview**, choose the **12-flow sample**, keep **DNN** selected and enter flow ID **254**. The saved DNN scores this flow at 0.768059. It exceeds T1 (0.705453) and stays below T2 (0.879894), so the decision is **Review**. Slide 13 of the updated presentation shows this saved model score. The earlier paper run scored the flow at 0.786826 and also selected Review.
 2. In **Alert Review**, compare the decisions. The DNN and logistic regression select Review, while the autoencoder selects Allow. Turn on **Reveal label** to check that the DNN raised a correct alert. Mark the alert reviewed.
 3. In **Exports**, download **Open alerts**. Flow 254 should have left the DNN queue. Its original decision remains in the full decision log.
 4. Choose the **UNSW-NB15 test set** and open **Evaluation**. Compare the DNN figures with [the saved test results](../../reports/test-metrics.csv). The 12-row sample has a different class mix.

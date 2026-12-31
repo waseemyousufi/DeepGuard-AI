@@ -21,10 +21,10 @@ Can three intrusion detectors keep false alarms within the limits set during val
 
 | Experiment | DNN recall | False-alert rate | False simulated-block rate | Flow 254 score |
 | --- | ---: | ---: | ---: | ---: |
-| Earlier run described in the paper and slides | 91.64% | 15.51% | 3.51% | 0.786826 |
+| Earlier paper run (results on slide 12) | 91.64% | 15.51% | 3.51% | 0.786826 |
 | [Saved models](04-Project/models/) and [test metrics](04-Project/reports/test-metrics.csv) used by the dashboard | 91.58% | 15.37% | 3.38% | 0.768059 |
 
-Both runs place flow 254 in **Review**. The paper’s appendix describes the original training notebook. This repository includes a separate [evaluation notebook](04-Project/notebook/DeepGuard-AI.ipynb) that replays the saved models. In Section 5, inspect flow 254 and set `reveal_label = True` to check the recorded label.
+Both runs place flow 254 in **Review**. Slide 13 of the updated presentation uses the saved dashboard score (0.768059). The paper’s appendix describes the original training notebook. This repository includes a separate [evaluation notebook](04-Project/notebook/DeepGuard-AI.ipynb) that replays the saved models. In Section 5, inspect flow 254 and set `reveal_label = True` to check the recorded label.
 
 ## Run the dashboard
 

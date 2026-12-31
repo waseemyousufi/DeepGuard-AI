@@ -19,7 +19,7 @@ Start with the paper or slides. The first two guides and the saved notebook outp
 
 M. Waseem Yousufi, [*Evaluating DeepGuard’s Intrusion Detection Thresholds on UNSW-NB15*](docs/DeepGuard-IEEE-Revised-Title.pdf), Afghan International Islamic University, 16 December 2026. The paper is nine pages long.
 
-**Which numbers should I cite?** The paper and slides describe an earlier run with 91.64% DNN recall and 15.51% false alerts. The [saved models](models/) and [test report](reports/test-metrics.csv) in this repository give 91.58% and 15.37%. Use the table below when checking the application.
+**Which numbers should I cite?** The paper and presentation slide 12 describe an earlier run with 91.64% DNN recall and 15.51% false alerts. The [saved models](models/) and [test report](reports/test-metrics.csv) in this repository give 91.58% and 15.37%. Use the table below when checking the application.
 
 ## Evaluation reports
 
