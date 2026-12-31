@@ -1,43 +1,31 @@
 # DeepGuard AI
 
-Review recorded UNSW-NB15 network flows with three frozen models. **All blocks are simulated.** Neither application captures live traffic, changes firewall rules, trains a model, or writes uploaded data to a database.
+DeepGuard AI compares three trained intrusion detectors on recorded UNSW-NB15 network flows. Inspect a flow, review alerts and export decisions in the Next.js dashboard or the original Streamlit prototype. Both use the same Python scoring engine. **All blocks are simulated.** Neither application captures live traffic or changes firewall rules.
 
-## Before running a fresh clone
+[Quick start](#quick-start) · [Dataset](#dataset) · [Trained models](#trained-models) · [Evaluation reports](#evaluation-reports) · [Research paper](#research-paper) · [Replay notebook](#replay-notebook)
 
-Git contains the application, tests, configuration, documentation and experiment metadata. The 31 files in `data/`, `models/` and `reports/` stay outside Git. **Restore them before building the Docker images, starting either dashboard or running scoring tests.** If the original folders are already present, just verify the checksums.
+## Quick start
 
-| Local directory | What to restore | Where to obtain it |
-| --- | --- | --- |
-| `data/` | `UNSW_NB15_testing-set.csv` (82,332 rows), `sample-flows.csv` and `features-only.csv` | Obtain the test split from the [UNSW-NB15 project](https://research.unsw.edu.au/projects/unsw-nb15-dataset) under the applicable terms. The exact test file and both project-specific samples are in the original DeepGuard backup. |
-| `models/` | `dnn.npz`, `logistic.npz`, `autoencoder.npz`, `preprocessing.json` and `manifest.json` | Request the original frozen bundle from the project owner through an authorized private channel. Keep all five files together to retain the trained weights, thresholds and feature order. |
-| `reports/` | All 23 original reports, including partitions, decisions, metrics and figures | Restore the same experiment’s report directory from the owner’s backup. [The checksum manifest](preserved.sha256) lists every required filename. |
-
-The [UNSW project page](https://research.unsw.edu.au/projects/unsw-nb15-dataset) describes academic use, required citations and commercial permission. The [Research Data Australia catalogue](https://researchdata.edu.au/the-unsw-nb15-dataset/1957529) lists GPL 3.0. The terms for redistributing this exact mirrored split and its extracts have not been confirmed. The mirror URLs in [run.json](run.json) document provenance. No separate redistribution grant was found for the trained model package. Keep the bundle, full project backups, exports and built backend image out of GitHub and public registries.
-
-For an authorized backup, point `bundle` at the directory containing the three folders. For the original full-project ZIP, use the extracted `DeepGuard/` directory. Run these commands from the root of a fresh clone. The copy leaves existing files in place.
+The repository includes three dataset files, five model files and 23 reports. A fresh clone is ready for inference without a separate data download or training step. To run the web dashboard, install Git and Docker with the Compose plugin.
 
 ```bash
-bundle=/path/to/authorized/DeepGuard
-cp -Rn "$bundle/data" "$bundle/models" "$bundle/reports" .
+git clone https://github.com/waseemyousufi/DeepGuard-AI.git
+cd DeepGuard-AI
 sha256sum -c preserved.sha256
-```
-
-All 39 checks should pass, including eight preserved source and configuration files. If a download differs or a checksum fails, request the matching original from the owner. Do not resave the CSVs, retrain the models or regenerate results to resolve a mismatch. Training data is unnecessary for inference.
-
-## Start with Docker Compose
-
-From the project root, use Docker with the Compose plugin. The first build downloads pinned packages and CPU PyTorch.
-
-```bash
 docker compose up --build -d --wait
 docker compose ps
 ```
+
+On macOS, use `shasum -a 256 -c preserved.sha256`. The [checksum manifest](preserved.sha256) covers all 31 research files and eight original source and configuration files. All 39 checks should pass. The paper and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see [Local development](#local-development).
 
 Open [DeepGuard on localhost](http://127.0.0.1:3000). The dashboard starts on the 82,332-row test set with the validation-selected DNN. For a quick walkthrough, select **12-flow sample**, inspect flow 1, choose **Alert Review**, mark it reviewed, and download **Open alerts** in **Exports**. The reviewed flow drops out of that export while its score and simulated decision stay the same.
 
 Use `DEEPGUARD_PORT=3100 docker compose up --build -d --wait` to change the host port. Inspect logs with `docker compose logs -f backend frontend`. Stop the stack with `docker compose down`.
 
-On the development host, Docker sometimes reported `permission denied` while stopping a running container. If that happens with these images, the following commands request a graceful exit from each service inside its own container. Once both have exited, retry cleanup.
+<details>
+<summary>Troubleshooting a permission error when stopping Docker</summary>
+
+If Docker reports `permission denied` while stopping a running container, the following commands request a graceful exit from each service inside its own container. Once both have exited, retry cleanup.
 
 ```bash
 docker compose exec -T frontend node -e "process.kill(1, 'SIGTERM')"
@@ -46,13 +34,85 @@ docker compose ps -a
 docker compose down
 ```
 
+</details>
+
+## Dataset
+
+The [UNSW-NB15 benchmark](https://research.unsw.edu.au/projects/unsw-nb15-dataset) provides labeled network flows. The test split contains **37,000 normal flows and 45,332 attacks**. Start with the sample to inspect individual decisions, then use the full split to compare performance.
+
+| Included file | Rows | Use |
+| --- | ---: | --- |
+| [UNSW_NB15_testing-set.csv](data/UNSW_NB15_testing-set.csv) | 82,332 | Full labeled test split used by the dashboard and evaluation notebook |
+| [sample-flows.csv](data/sample-flows.csv) | 12 | Labeled examples for a quick walkthrough |
+| [features-only.csv](data/features-only.csv) | 12 | The same examples with only the 42 model inputs, suitable as an upload template |
+
+The original experiment divided the 175,341 rows of `UNSW_NB15_training-set.csv` into 140,272 fitting rows and 35,069 validation rows. The repository includes the [split assignments](reports/partitions.csv). The training CSV is available separately through [UNSW](https://research.unsw.edu.au/projects/unsw-nb15-dataset). [run.json](run.json) records the exact source URLs used for the experiment, software versions, seed, epochs and batch size. See [Data attribution](#data-attribution) for references.
+
+## Trained models
+
+Each NumPy archive contains frozen weights, feature names and two model-specific cutoffs. The [preprocessing schema](models/preprocessing.json) transforms 39 numeric fields and three categorical fields into 193 ordered features. The [model manifest](models/manifest.json) records file sizes. The [scoring engine](engine.py) verifies the feature order and loads the stored cutoffs at full precision.
+
+| Model | Scoring method | Alert threshold T1 | Simulated block threshold T2 |
+| --- | --- | ---: | ---: |
+| [DNN](models/dnn.npz) · default | Feedforward neural network with three hidden layers | 0.705453 | 0.879894 |
+| [Logistic](models/logistic.npz) | Logistic regression baseline | 0.797226 | 0.944281 |
+| [Autoencoder](models/autoencoder.npz) | Mean squared reconstruction error | 0.00009528 | 0.00028526 |
+
+The table rounds thresholds for display. Scores below T1 yield **Allow**, scores from T1 up to but excluding T2 yield **Review**, and scores at or above T2 yield **Simulate block**. Both Review and Simulate block count as alerts. Compare each score only with its own model's thresholds.
+
+## Evaluation reports
+
+The [test results](reports/test-metrics.csv) below correspond to the weights in this repository. Recall measures the share of attacks flagged. Both false rates use all 37,000 normal flows as their denominator.
+
+| Model | Precision | Recall | F1 | False alerts | False simulated blocks |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| DNN | 87.95% | 91.58% | 89.73% | 15.37% | 3.38% |
+| Logistic | 88.89% | 83.52% | 86.12% | 12.79% | 1.43% |
+| Autoencoder | 90.53% | 72.26% | 80.37% | 9.26% | 3.58% |
+
+The DNN detected the most attacks (41,514). It also flagged 5,687 normal flows and proposed blocking 1,251 of them. **All three models exceeded both validation targets on the test split** — 5% for false alerts and 1% for false simulated blocks.
+
+![Validation and test recall and false-alert rates for all three models](reports/validation-test.png)
+
+Browse the [23 original reports](reports/) by question.
+
+| Question | Evidence |
+| --- | --- |
+| How did performance change across splits and attack families? | [Validation cutoffs](reports/validation.csv) · [Test metrics](reports/test-metrics.csv) · [Unmatched test inputs](reports/unmatched-test.csv) · [Recall by category](reports/recall-by-category.csv) |
+| What did each model decide? | [DNN](reports/DNN-decisions.csv) · [Logistic](reports/Logistic-decisions.csv) · [Autoencoder](reports/Autoencoder-decisions.csv) · [DNN policy totals](reports/policy-outcomes.csv) · [Open alerts](reports/open-alerts.csv) · [Dashboard snapshot](reports/flow-dashboard.png) |
+| How did training progress? | [Loss curves](reports/loss-curves.png) · [DNN loss](reports/DNN-loss.csv) · [Logistic loss](reports/Logistic-loss.csv) · [Autoencoder loss](reports/Autoencoder-loss.csv) |
+| What was in the training data? | [Schema](reports/input-schema.csv) · [Quality checks](reports/quality.csv) · [Class balance](reports/class-balance.csv) · [Category counts](reports/training-categories.csv) · [Distribution](reports/training-distribution.png) · [Label conflicts](reports/label-conflicts.csv) · [Partitions](reports/partitions.csv) |
+| How fast was inference in the recorded experiment? | [Latency measurements](reports/latency.csv) |
+
+## Research paper
+
+M. Waseem Yousufi, [*Evaluating DeepGuard’s Intrusion Detection Thresholds on UNSW-NB15*](docs/DeepGuard-IEEE-Revised-Title.pdf), Afghan International Islamic University, 16 December 2026 (PDF, 9 pages).
+
+The paper asks whether thresholds chosen on validation data keep false alarms within the same limits on the test split. **The paper describes an earlier experiment.** It reports DNN recall of 91.64% and a false-alert rate of 15.51%. The checked-in weights yield 91.58% and 15.37%, respectively. When reproducing the application, use the [saved thresholds](reports/validation.csv) and [test metrics](reports/test-metrics.csv) for this run.
+
+## Replay notebook
+
+Open [DeepGuard-AI.ipynb](notebook/DeepGuard-AI.ipynb) to review the saved tables and figure on GitHub. This inference-only notebook verifies the original checksums, scores the bundled test CSV with all three frozen models and compares all 246,996 decisions with the archived reports.
+
+To run it locally, use a Python 3.12 environment from the repository root.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt ipykernel==7.4.0
+python -m ipykernel install --sys-prefix --name deepguard --display-name "DeepGuard (Python 3.12)"
+```
+
+In Jupyter or VS Code, select the **DeepGuard (Python 3.12)** kernel from this environment and run all cells. The notebook reads the repository files locally and displays aggregate results.
+
 ## What lives where
 
 | Path | Responsibility |
 | --- | --- |
 | `app.py`, `views.py`, `design.css`, `.streamlit/`, `requirements.txt`, `tests/` | Original Streamlit prototype and engine tests, preserved in place |
 | `engine.py` | Shared CSV validation, transformation, scoring, thresholds, decisions and evaluation |
-| `models/`, `data/`, `reports/` | Local-only weights, preprocessing, datasets and original results |
+| [models/](models/), [data/](data/), [reports/](reports/) | Frozen weights, preprocessing schema, test inputs and archived research results |
+| [docs/](docs/), [notebook/](notebook/) | Research paper and offline evaluation notebook |
 | `run.json` | Experiment settings, versions, selected model and source URLs |
 | `backend/config/`, `backend/api/` | Django configuration, DRF request validation and read-only scoring endpoints |
 | `frontend/app/` | Next.js App Router, page state, styling and same-origin API proxy |
@@ -159,7 +219,7 @@ The comparison requires **exact equality** of IDs, unrounded scores and decision
 | Logistic | 39,740 | 9,953 | 32,639 |
 | Autoencoder | 46,146 | 3,997 | 32,189 |
 
-The [experiment record](run.json) describes the original Python 3.13 training environment. The new runtime pins Python 3.12 and the recorded PyTorch, NumPy, pandas and scikit-learn versions. Different CPU kernels, thread counts or library versions can change low-order score digits near a threshold. The historical report files retain their original values. The local file `reports/partitions.csv` records the actual split membership.
+The [experiment record](run.json) describes the original Python 3.13 training environment. The application uses Python 3.12 and the recorded PyTorch, NumPy, pandas and scikit-learn versions. Different CPU kernels, thread counts or library versions can change low-order score digits near a threshold. The historical report files retain their original values.
 
 Run the browser tests against the running stack. The browser suite exercises all four views, alert status isolation, CSV downloads, valid and invalid uploads, and a phone-sized layout.
 
@@ -182,11 +242,11 @@ The default deployment binds only to loopback and has no built-in authentication
 
 ## Scope
 
-The benchmark does not estimate attack prevalence or false alarm rates in a different network. The official test split can contain exact matches to earlier rows. See the comparison for unmatched flows. Category counts vary considerably, so rare-class results have limited precision. Do not upload private network records to a shared runtime. The exports contain recorded benchmark data.
+The benchmark does not estimate attack prevalence or false alarm rates in a different network. The official test split can contain exact matches to earlier rows. See the [comparison for unmatched flows](reports/unmatched-test.csv). Category counts vary considerably, so rare-class results have limited precision. Do not upload private network records to a shared runtime. The exports contain recorded benchmark data.
 
 ## Data attribution
 
-[UNSW Canberra](https://research.unsw.edu.au/projects/unsw-nb15-dataset) · [CSV mirror](https://github.com/Jash-2000/Machine-Learning-Projects/tree/main/UNSW-Network_Packet_Classification)
+See the [UNSW Canberra project page](https://research.unsw.edu.au/projects/unsw-nb15-dataset) for dataset terms and citation requirements, the [UNSW dataset record](https://doi.org/10.26190/5d7ac5b1e8485) for provenance and the [pinned CSV mirror](https://github.com/Jash-2000/Machine-Learning-Projects/tree/011b60a7018a22f99f84262ba256f0c78fc824cf/UNSW-Network_Packet_Classification) for the files used in the experiment.
 
 1. N. Moustafa and J. Slay (2015). *UNSW-NB15: A comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set).* MilCIS.
 2. N. Moustafa and J. Slay (2016). *The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set.* Information Security Journal.
