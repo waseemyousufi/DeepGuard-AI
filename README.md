@@ -2,7 +2,7 @@
 
 DeepGuard AI compares three trained intrusion detectors on recorded UNSW-NB15 network flows. Inspect a flow, review alerts and export decisions in the Next.js dashboard or the original Streamlit prototype. Both use the same Python scoring engine. **All blocks are simulated.** Neither application captures live traffic or changes firewall rules.
 
-[Quick start](#quick-start) · [Dataset](#dataset) · [Trained models](#trained-models) · [Evaluation reports](#evaluation-reports) · [Research paper](#research-paper) · [Replay notebook](#replay-notebook)
+[Quick start](#quick-start) · [Dataset](#dataset) · [Trained models](#trained-models) · [Evaluation reports](#evaluation-reports) · [Research paper](#research-paper) · [Presentation](#presentation) · [Replay notebook](#replay-notebook)
 
 ## Quick start
 
@@ -16,7 +16,7 @@ docker compose up --build -d --wait
 docker compose ps
 ```
 
-On macOS, use `shasum -a 256 -c preserved.sha256`. The [checksum manifest](preserved.sha256) covers all 31 research files and eight original source and configuration files. All 39 checks should pass. The paper and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see [Local development](#local-development).
+On macOS, use `shasum -a 256 -c preserved.sha256`. The [checksum manifest](preserved.sha256) covers the 31 files in `data/`, `models/` and `reports/` plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see [Local development](#local-development).
 
 Open [DeepGuard on localhost](http://127.0.0.1:3000). The dashboard starts on the 82,332-row test set with the validation-selected DNN. For a quick walkthrough, select **12-flow sample**, inspect flow 1, choose **Alert Review**, mark it reviewed, and download **Open alerts** in **Exports**. The reviewed flow drops out of that export while its score and simulated decision stay the same.
 
@@ -88,7 +88,14 @@ Browse the [23 original reports](reports/) by question.
 
 M. Waseem Yousufi, [*Evaluating DeepGuard’s Intrusion Detection Thresholds on UNSW-NB15*](docs/DeepGuard-IEEE-Revised-Title.pdf), Afghan International Islamic University, 16 December 2026 (PDF, 9 pages).
 
-The paper asks whether thresholds chosen on validation data keep false alarms within the same limits on the test split. **The paper describes an earlier experiment.** It reports DNN recall of 91.64% and a false-alert rate of 15.51%. The checked-in weights yield 91.58% and 15.37%, respectively. When reproducing the application, use the [saved thresholds](reports/validation.csv) and [test metrics](reports/test-metrics.csv) for this run.
+The paper asks whether thresholds chosen on validation data keep false alarms within the same limits on the test split. **The paper and slides describe an earlier experiment.** They report DNN recall of 91.64% and a false-alert rate of 15.51%. The checked-in weights yield 91.58% and 15.37%, respectively. When reproducing the application, use the [saved thresholds](reports/validation.csv) and [test metrics](reports/test-metrics.csv) for this run.
+
+## Presentation
+
+The 15-slide presentation explains the research questions, dataset, model comparison and false-alarm tradeoffs. Slide 13 walks through the simulated decision for flow 254.
+
+- [Editable PowerPoint with speaker notes](docs/DeepGuard-AI.pptx)
+- [PDF slides for reading on a phone or in a browser](docs/DeepGuard-AI.pdf)
 
 ## Replay notebook
 
@@ -112,7 +119,7 @@ In Jupyter or VS Code, select the **DeepGuard (Python 3.12)** kernel from this e
 | `app.py`, `views.py`, `design.css`, `.streamlit/`, `requirements.txt`, `tests/` | Original Streamlit prototype and engine tests, preserved in place |
 | `engine.py` | Shared CSV validation, transformation, scoring, thresholds, decisions and evaluation |
 | [models/](models/), [data/](data/), [reports/](reports/) | Frozen weights, preprocessing schema, test inputs and archived research results |
-| [docs/](docs/), [notebook/](notebook/) | Research paper and offline evaluation notebook |
+| [docs/](docs/), [notebook/](notebook/) | Research paper, presentation in PowerPoint and PDF, and offline evaluation notebook |
 | `run.json` | Experiment settings, versions, selected model and source URLs |
 | `backend/config/`, `backend/api/` | Django configuration, DRF request validation and read-only scoring endpoints |
 | `frontend/app/` | Next.js App Router, page state, styling and same-origin API proxy |
