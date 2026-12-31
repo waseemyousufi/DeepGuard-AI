@@ -125,8 +125,8 @@ export default function DecisionLog({ data, model, alertsOnly, index, reviewed, 
                           {id}
                         </button>
                       </td>
-                      <td>{flows.proto[i].toUpperCase()}</td>
-                      <td>{flows.service[i]}</td>
+                      <td className="flow-text">{flows.proto[i].toUpperCase()}</td>
+                      <td className="flow-text">{flows.service[i]}</td>
                       <td>{score(result.scores[i], model)}</td>
                       <td>
                         <Badge action={action} />

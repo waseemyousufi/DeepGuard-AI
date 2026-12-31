@@ -38,7 +38,7 @@ The DNN flagged 41,514 of 45,332 attacks. Among 37,000 normal flows, 5,687 trigg
 
 ## Replay notebook
 
-Open [DeepGuard-AI.ipynb](notebook/DeepGuard-AI.ipynb) to inspect the saved charts and tables. To repeat the analysis, follow the [Python 3.12 setup](docs/guides/03-demo.md#replay-notebook). The notebook scores all 82,332 test flows with three frozen models and checks 246,996 decisions against the archived reports. The original training code and training CSV are outside this repository.
+Open [DeepGuard-AI.ipynb](notebook/DeepGuard-AI.ipynb) to inspect the saved charts and tables. To repeat the analysis, follow the [Python 3.12 setup](docs/guides/03-demo.md#replay-notebook). The notebook scores all 82,332 test flows with three frozen models and checks 246,996 decisions against the archived reports. Section 5 compares scores and thresholds for any test flow. Try flow 254 to reproduce the dashboard example. The paper’s appendix refers to the original training notebook. That training code and the training CSV are outside this repository.
 
 ## Quick start
 

@@ -2,8 +2,9 @@
 
 from django.conf import settings
 from django.core.exceptions import RequestDataTooBig, TooManyFieldsSent, TooManyFilesSent
-from django.http import FileResponse
-from rest_framework.exceptions import NotFound, ParseError
+from django.http import FileResponse, JsonResponse
+from django.views import View
+from rest_framework.exceptions import ParseError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -95,11 +96,13 @@ class Evaluation(APIView):
         })
 
 
-class Download(APIView):
+class Download(View):
+    """Stream the original CSV bytes without DRF's JSON-only negotiation."""
+
     def get(self, request, filename):
         path = DOWNLOADS.get(filename)
         if path is None:
-            raise NotFound("Unknown download.")
+            return JsonResponse({"detail": "Unknown download."}, status=404)
         return FileResponse(
             path.open("rb"), as_attachment=True, filename=filename, content_type="text/csv"
         )

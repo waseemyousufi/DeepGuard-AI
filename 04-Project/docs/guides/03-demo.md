@@ -18,7 +18,7 @@ docker compose up --build -d --wait
 docker compose ps
 ```
 
-On macOS, use `shasum -a 256 -c preserved.sha256`. The [checksum manifest](../../preserved.sha256) covers the 31 files in `data/`, `models/` and `reports/` plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see [Local development](#local-development).
+On macOS, use `shasum -a 256 -c preserved.sha256`. The [checksum manifest](../../preserved.sha256) covers the 31 files in `data/`, `models/` and `reports/` plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. If a checksum fails, restore the affected file from a clean copy of the same commit before continuing. The evaluation notebook cannot rebuild missing weights. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see [Local development](#local-development).
 
 Open [DeepGuard on localhost](http://127.0.0.1:3000). The dashboard starts on the 82,332-row test set with the validation-selected DNN.
 
@@ -40,8 +40,8 @@ docker compose down
 
 ## Follow one flow through the dashboard
 
-1. Under **Overview**, choose the **12-flow sample**, keep **DNN** selected and enter flow ID **254**. The expected decision is **Review**.
-2. In **Alert Review**, compare the three model decisions for that flow, then mark the alert reviewed.
+1. Under **Overview**, choose the **12-flow sample**, keep **DNN** selected and enter flow ID **254**. The saved DNN scores this flow at 0.768059. It exceeds T1 (0.705453) and stays below T2 (0.879894), so the decision is **Review**. Slide 13 shows the earlier run, which scored the same flow at 0.786826 and also selected Review.
+2. In **Alert Review**, compare the decisions. The DNN and logistic regression select Review, while the autoencoder selects Allow. Turn on **Reveal label** to check that the DNN raised a correct alert. Mark the alert reviewed.
 3. In **Exports**, download **Open alerts**. Flow 254 should have left the DNN queue. Its original decision remains in the full decision log.
 4. Choose the **UNSW-NB15 test set** and open **Evaluation**. Compare the DNN figures with [the saved test results](../../reports/test-metrics.csv). The 12-row sample has a different class mix.
 
@@ -69,11 +69,11 @@ python -m pip install -r backend/requirements.txt ipykernel==7.4.0
 python -m ipykernel install --sys-prefix --name deepguard --display-name "DeepGuard (Python 3.12)"
 ```
 
-In Jupyter or VS Code, select the **DeepGuard (Python 3.12)** kernel from this environment and run all cells. The notebook reads the repository files locally and displays aggregate results.
+In Jupyter or VS Code, select the **DeepGuard (Python 3.12)** kernel from this environment and run all cells. Section 5 starts with `flow_id = 254`. Compare each model’s decision, then set `reveal_label = True` and rerun the cell to see the recorded attack category. This notebook evaluates the bundled models. The paper’s appendix describes a different notebook used for training.
 
 ## Local development
 
-Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from `04-Project/` unless the command changes directory.
+Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from `04-Project/` in each terminal unless the command changes directory.
 
 **Terminal 1 — Django**
 

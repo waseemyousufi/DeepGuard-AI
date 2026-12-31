@@ -91,3 +91,56 @@ test("mobile decision rows, paging and inspector stay in sync", async ({ page })
   await expect(page.getByText("Reconstruction MSE")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
+
+test("long uploaded values do not overlap decisions or metrics", async ({ page }) => {
+  const protocol = "X".repeat(80);
+  const service = "W".repeat(80);
+  const category = "Y".repeat(80);
+  const sample = await readFile(resolve(__dirname, "../../data/sample-flows.csv"), "utf8");
+  const csv = sample
+    .replace(",udp,-,", `,${protocol},${service},`)
+    .replace(",Exploits,1", `,${category},1`);
+  await page.getByLabel("Flow source").selectOption("upload");
+  await page.getByLabel("Upload a flow table").setInputFiles({
+    name: "long-values.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(csv),
+  });
+
+  async function checkCell(value: string) {
+    const cell = page.getByRole("cell", { name: value, exact: true });
+    await expect(cell).toBeVisible();
+    expect(await cell.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+
+  await checkCell(protocol);
+  await checkCell(service);
+  await page.getByRole("button", { name: "Evaluation" }).click();
+  await checkCell(category);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await checkCell(category);
+});
+
+test("the slide 13 walkthrough matches the saved models on flow 254", async ({ page }) => {
+  await page.getByLabel("Flow source").selectOption("sample");
+  await expect(page.getByRole("main")).toContainText("12 flows");
+  await page.getByLabel("Flow ID", { exact: true }).fill("254");
+  const inspector = page.locator(".inspector");
+  await expect(inspector.locator(".score-line")).toContainText("0.768059");
+  await expect(inspector.locator(".badge")).toHaveText("Review");
+
+  await page.getByRole("button", { name: "Alert Review" }).click();
+  await expect(page.getByLabel("Flow ID", { exact: true })).toHaveValue("254");
+  const comparison = page.locator("section").filter({
+    has: page.getByRole("heading", { name: "Compare the selected flow" }),
+  });
+  await expect(comparison.locator("tbody .badge")).toHaveText(["Review", "Review", "Allow"]);
+  await page.getByLabel("Reveal label").check();
+  await expect(inspector).toContainText("Attack · Correct alert at T1");
+  await page.getByRole("button", { name: "Mark reviewed" }).click();
+  await page.getByRole("button", { name: "Exports" }).click();
+  const open = await downloadCsv(page, "Open alerts");
+  expect(open.some((row) => row.startsWith("254,"))).toBe(false);
+  const all = await downloadCsv(page, "All decisions");
+  expect(all.find((row) => row.startsWith("254,"))).toMatch(/,Review,.*,Reviewed$/);
+});

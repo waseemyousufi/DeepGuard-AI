@@ -187,6 +187,17 @@ class AnalysisTests(SimpleTestCase):
         for name in ("engine.py", "dnn.npz", "partitions.csv", "../run.json"):
             self.assertEqual(self.client.get("/api/downloads/" + name).status_code, 404)
 
+    def test_downloads_accept_csv_clients(self):
+        url = "/api/downloads/test-metrics.csv"
+        response = self.client.get(url, HTTP_ACCEPT="text/csv")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "text/csv")
+        self.assertEqual(b"".join(response.streaming_content), (REPORTS / "test-metrics.csv").read_bytes())
+        missing = self.client.get("/api/downloads/unknown.csv", HTTP_ACCEPT="text/csv")
+        self.assertEqual(missing.status_code, 404)
+        self.assertEqual(missing.json(), {"detail": "Unknown download."})
+        self.assertEqual(self.client.post(url).status_code, 405)
+
     def test_no_mutations_or_persistent_uploads(self):
         for path in ("models", "evaluation", "decisions"):
             self.assertEqual(self.client.post(f"/api/{path}/").status_code, 405)

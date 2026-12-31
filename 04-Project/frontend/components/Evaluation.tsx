@@ -155,7 +155,7 @@ export default function Evaluation({ data, catalog, model }: Props) {
               <tbody>
                 {categories.map((row) => (
                   <tr key={row.category}>
-                    <td>{row.category}</td>
+                    <td className="flow-text">{row.category}</td>
                     <td>{integer(row.detected)}</td>
                     <td>{integer(row.attacks)}</td>
                     <td>

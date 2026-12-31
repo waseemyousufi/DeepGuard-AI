@@ -73,7 +73,7 @@ sha256sum -c preserved.sha256
 docker compose up --build -d --wait
 docker compose ps
 </code></pre>
-<p>On macOS, use <code>shasum -a 256 -c preserved.sha256</code>. The <a href="../../preserved.sha256">checksum manifest</a> covers the 31 files in <code>data/</code>, <code>models/</code> and <code>reports/</code> plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see <a href="#local-development">Local development</a>.</p>
+<p>On macOS, use <code>shasum -a 256 -c preserved.sha256</code>. The <a href="../../preserved.sha256">checksum manifest</a> covers the 31 files in <code>data/</code>, <code>models/</code> and <code>reports/</code> plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. If a checksum fails, restore the affected file from a clean copy of the same commit before continuing. The evaluation notebook cannot rebuild missing weights. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see <a href="#local-development">Local development</a>.</p>
 <p>Open <a href="http://127.0.0.1:3000">DeepGuard on localhost</a>. The dashboard starts on the 82,332-row test set with the validation-selected DNN.</p>
 <p>Use <code>DEEPGUARD_PORT=3100 docker compose up --build -d --wait</code> to change the host port. Inspect logs with <code>docker compose logs -f backend frontend</code>. Stop the stack with <code>docker compose down</code>.</p>
 <details>
@@ -87,8 +87,8 @@ docker compose down
 </details>
 <h2 id="follow-one-flow-through-the-dashboard">Follow one flow through the dashboard</h2>
 <ol>
-<li>Under <strong>Overview</strong>, choose the <strong>12-flow sample</strong>, keep <strong>DNN</strong> selected and enter flow ID <strong>254</strong>. The expected decision is <strong>Review</strong>.</li>
-<li>In <strong>Alert Review</strong>, compare the three model decisions for that flow, then mark the alert reviewed.</li>
+<li>Under <strong>Overview</strong>, choose the <strong>12-flow sample</strong>, keep <strong>DNN</strong> selected and enter flow ID <strong>254</strong>. The saved DNN scores this flow at 0.768059. It exceeds T1 (0.705453) and stays below T2 (0.879894), so the decision is <strong>Review</strong>. Slide 13 shows the earlier run, which scored the same flow at 0.786826 and also selected Review.</li>
+<li>In <strong>Alert Review</strong>, compare the decisions. The DNN and logistic regression select Review, while the autoencoder selects Allow. Turn on <strong>Reveal label</strong> to check that the DNN raised a correct alert. Mark the alert reviewed.</li>
 <li>In <strong>Exports</strong>, download <strong>Open alerts</strong>. Flow 254 should have left the DNN queue. Its original decision remains in the full decision log.</li>
 <li>Choose the <strong>UNSW-NB15 test set</strong> and open <strong>Evaluation</strong>. Compare the DNN figures with <a href="../../reports/test-metrics.csv">the saved test results</a>. The 12-row sample has a different class mix.</li>
 </ol>
@@ -102,16 +102,16 @@ docker compose down
 <p>Choose <strong>Upload CSV</strong> to analyze a UTF-8 table with the 42 fields in the local template <code>data/features-only.csv</code>. The limits are 36 MiB and 200,000 rows. Headers must be unique. Optional <code>id</code>, <code>label</code> and <code>attack_cat</code> are excluded from the model inputs. IDs must be unique non-negative integers of up to 15 digits. Omitting them generates sequential IDs starting at 1. Labels must be 0 for normal or 1 for attack. Unlabeled files still support prediction and review.</p>
 <p>The saved schema in <code>models/preprocessing.json</code> defines 39 numeric transformations and 154 categorical indicators in a fixed order. Unknown categories produce zero indicator blocks. Values outside the training range stay unclipped. Expand <strong>Input checks &amp; model details</strong> for counts and full-precision cutoffs. Only scores from the same model share a scale.</p>
 <h2 id="replay-notebook">Replay notebook</h2>
-<p>Open <a href="../../../03-Evaluation/02-Notebook.html">DeepGuard-AI.ipynb</a> to review the saved tables and figure on GitHub. This inference-only notebook verifies the original checksums, scores the bundled test CSV with all three frozen models and compares all 246,996 decisions with the archived reports.</p>
+<p>Open <a href="../../../03-Evaluation/02-Notebook.html">DeepGuard-AI.ipynb</a> to review the saved tables and figure offline. This inference-only notebook verifies the original checksums, scores the bundled test CSV with all three frozen models and compares all 246,996 decisions with the archived reports.</p>
 <p>To run it locally, use a Python 3.12 environment from <code>04-Project/</code>.</p>
 <pre><code class="language-bash">python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r backend/requirements.txt ipykernel==7.4.0
 python -m ipykernel install --sys-prefix --name deepguard --display-name "DeepGuard (Python 3.12)"
 </code></pre>
-<p>In Jupyter or VS Code, select the <strong>DeepGuard (Python 3.12)</strong> kernel from this environment and run all cells. The notebook reads the repository files locally and displays aggregate results.</p>
+<p>In Jupyter or VS Code, select the <strong>DeepGuard (Python 3.12)</strong> kernel from this environment and run all cells. Section 5 starts with <code>flow_id = 254</code>. Compare each model’s decision, then set <code>reveal_label = True</code> and rerun the cell to see the recorded attack category. This notebook evaluates the bundled models. The paper’s appendix describes a different notebook used for training.</p>
 <h2 id="local-development">Local development</h2>
-<p>Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from <code>04-Project/</code> unless the command changes directory.</p>
+<p>Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from <code>04-Project/</code> in each terminal unless the command changes directory.</p>
 <p><strong>Terminal 1 — Django</strong></p>
 <pre><code class="language-bash">python3.12 -m venv .venv
 source .venv/bin/activate
