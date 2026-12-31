@@ -10,4 +10,5 @@ COPY data/ ./data/
 COPY reports/ ./reports/
 USER 10001:10001
 EXPOSE 8008
-CMD ["gunicorn", "backend.config.wsgi:application", "--bind", "0.0.0.0:8008", "--workers", "1", "--timeout", "120", "--worker-tmp-dir", "/tmp"]
+# Disable the optional control socket on the read-only container filesystem.
+CMD ["gunicorn", "backend.config.wsgi:application", "--bind", "0.0.0.0:8008", "--workers", "1", "--timeout", "120", "--worker-tmp-dir", "/tmp", "--no-control-socket"]
