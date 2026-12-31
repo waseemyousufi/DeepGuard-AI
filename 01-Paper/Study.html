@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>How the study works · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><a href="../00-Start-Here.html">← Start here</a><span>DeepGuard AI &nbsp; / &nbsp; How the study works</span></nav>
+<main class=""><h1 id="how-the-study-works">How the study works</h1>
+<p>Can a detector keep false alerts at or below 5% and false simulated blocks at or below 1% when it encounters a different set of flows? The experiment chooses thresholds on the validation split, freezes them, and measures both rates on the separate UNSW-NB15 test split.</p>
+<p><a href="DeepGuard-IEEE-Revised-Title.pdf">Read the paper</a> · <a href="../02-Presentation/DeepGuard-AI.pdf">View the slides</a> · <a href="../02-Presentation/DeepGuard-AI.pptx">Open the PowerPoint with notes</a></p>
+<h2 id="dataset">Dataset</h2>
+<p>The <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW-NB15 benchmark</a> provides labeled network flows. The test split contains <strong>37,000 normal flows and 45,332 attacks</strong>. Start with the sample to inspect individual decisions, then use the full split to compare performance.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Included file</th>
+<th style="text-align:right">Rows</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../04-Project/data/UNSW_NB15_testing-set.csv">UNSW_NB15_testing-set.csv</a></td>
+<td style="text-align:right">82,332</td>
+<td>Full labeled test split used by the dashboard and evaluation notebook</td>
+</tr>
+<tr>
+<td><a href="../04-Project/data/sample-flows.csv">sample-flows.csv</a></td>
+<td style="text-align:right">12</td>
+<td>Labeled examples for a quick walkthrough</td>
+</tr>
+<tr>
+<td><a href="../04-Project/data/features-only.csv">features-only.csv</a></td>
+<td style="text-align:right">12</td>
+<td>The same examples with only the 42 model inputs, suitable as an upload template</td>
+</tr>
+</tbody>
+</table></div>
+<p>The original experiment divided the 175,341 rows of <code>UNSW_NB15_training-set.csv</code> into 140,272 fitting rows and 35,069 validation rows. The repository includes the <a href="../04-Project/reports/partitions.csv">split assignments</a>. The training CSV is available separately through <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW</a>. See <a href="#data-attribution">Data attribution</a> for references.</p>
+<p>The <a href="../04-Project/run.json">experiment record</a> lists both CSV source URLs, the primary model (DNN), a seed of 42, 15 epochs and a batch size of 64. Training used Python 3.13.18. Inference and verification use Python 3.12. The repository includes the <a href="../03-Evaluation/02-Notebook.html">evaluation notebook</a> and saved weights. Repeating the original training would also require the original training code, which is unavailable here.</p>
+<h2 id="trained-models">Trained models</h2>
+<p>Each NumPy archive contains frozen weights, feature names and two model-specific cutoffs. The <a href="../04-Project/models/preprocessing.json">preprocessing schema</a> transforms 39 numeric fields and three categorical fields into 193 ordered features. The <a href="../04-Project/models/manifest.json">model manifest</a> records file sizes. The <a href="../04-Project/engine.py">scoring engine</a> verifies the feature order and loads the stored cutoffs at full precision.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Scoring method</th>
+<th style="text-align:right">Alert threshold T1</th>
+<th style="text-align:right">Simulated block threshold T2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../04-Project/models/dnn.npz">DNN</a> · default</td>
+<td>Feedforward neural network with three hidden layers</td>
+<td style="text-align:right">0.705453</td>
+<td style="text-align:right">0.879894</td>
+</tr>
+<tr>
+<td><a href="../04-Project/models/logistic.npz">Logistic</a></td>
+<td>Logistic regression baseline</td>
+<td style="text-align:right">0.797226</td>
+<td style="text-align:right">0.944281</td>
+</tr>
+<tr>
+<td><a href="../04-Project/models/autoencoder.npz">Autoencoder</a></td>
+<td>Mean squared reconstruction error</td>
+<td style="text-align:right">0.00009528</td>
+<td style="text-align:right">0.00028526</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table rounds thresholds for display. Scores below T1 yield <strong>Allow</strong>, scores from T1 up to but excluding T2 yield <strong>Review</strong>, and scores at or above T2 yield <strong>Simulate block</strong>. Both Review and Simulate block count as alerts. Compare each score only with its own model's thresholds.</p>
+<h2 id="reading-one-decision">Reading one decision</h2>
+<p>In the <a href="../04-Project/data/sample-flows.csv">12-flow sample</a>, flow <strong>254</strong> is a labeled attack in the Exploits category. Its archived DNN score of 0.768059 falls between the two thresholds. The DNN therefore sends it to <strong>Review</strong>. Logistic also selects <strong>Review</strong>, while the autoencoder selects <strong>Allow</strong>. The label lets us check these decisions after scoring.</p>
+<h2 id="scope">Scope</h2>
+<p>The benchmark does not estimate attack prevalence or false alarm rates in a different network. The official test split can contain exact matches to earlier rows. See the <a href="../04-Project/reports/unmatched-test.csv">comparison for unmatched flows</a>. Category counts vary considerably, so rare-class results have limited precision. Do not upload private network records to a shared runtime. The exports contain recorded benchmark data.</p>
+<h2 id="data-attribution">Data attribution</h2>
+<p>See the <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW Canberra project page</a> for dataset terms and citation requirements, the <a href="https://doi.org/10.26190/5d7ac5b1e8485">UNSW dataset record</a> for provenance and the <a href="https://github.com/Jash-2000/Machine-Learning-Projects/tree/011b60a7018a22f99f84262ba256f0c78fc824cf/UNSW-Network_Packet_Classification">pinned CSV mirror</a> for the files used in the experiment.</p>
+<ol>
+<li>N. Moustafa and J. Slay (2015). <em>UNSW-NB15: A comprehensive data set for network intrusion detection systems (UNSW-NB15 network data set).</em> MilCIS.</li>
+<li>N. Moustafa and J. Slay (2016). <em>The evaluation of Network Anomaly Detection Systems: Statistical analysis of the UNSW-NB15 data set and the comparison with the KDD99 data set.</em> Information Security Journal.</li>
+<li>N. Moustafa et al. (2017). <em>Novel Geometric Area Analysis Technique for Anomaly Detection Using Trapezoidal Area Estimation on Large-Scale Networks.</em> IEEE Transactions on Big Data.</li>
+<li>N. Moustafa et al. (2017). <em>Big Data Analytics for Intrusion Detection System: Statistical Decision-Making Using Finite Dirichlet Mixture Models.</em> Data Analytics and Decision Support for Cybersecurity.</li>
+<li>M. Sarhan, S. Layeghy, N. Moustafa and M. Portmann. <em>NetFlow Datasets for Machine Learning-Based Network Intrusion Detection Systems.</em> BDTA 2020.</li>
+</ol>
+<p><a href="../03-Evaluation/01-Results.html">Next — Compare validation and test results →</a></p>
+</main><footer><a href="../00-Start-Here.html">← Start here</a><a href="#top">Back to top ↑</a></footer></body></html>

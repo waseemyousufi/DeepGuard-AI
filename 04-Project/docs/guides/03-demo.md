@@ -8,11 +8,11 @@ Choose the [Docker dashboard](#quick-start), the [Python notebook](#replay-noteb
 
 The repository includes three dataset files, five model files and 23 reports. A fresh clone is ready for inference without a separate data download or training step. To run the web dashboard, install Git and Docker with the Compose plugin.
 
-If you already have a copy, open a terminal in the folder containing `docker-compose.yml` and skip the first two commands.
+If you already have a copy, open a terminal in `04-Project/` next to `docker-compose.yml` and skip the first two commands.
 
 ```bash
 git clone https://github.com/waseemyousufi/DeepGuard-AI.git
-cd DeepGuard-AI
+cd DeepGuard-AI/04-Project
 sha256sum -c preserved.sha256
 docker compose up --build -d --wait
 docker compose ps
@@ -60,7 +60,7 @@ The saved schema in `models/preprocessing.json` defines 39 numeric transformatio
 
 Open [DeepGuard-AI.ipynb](../../notebook/DeepGuard-AI.ipynb) to review the saved tables and figure on GitHub. This inference-only notebook verifies the original checksums, scores the bundled test CSV with all three frozen models and compares all 246,996 decisions with the archived reports.
 
-To run it locally, use a Python 3.12 environment from the repository root.
+To run it locally, use a Python 3.12 environment from `04-Project/`.
 
 ```bash
 python3.12 -m venv .venv
@@ -73,7 +73,7 @@ In Jupyter or VS Code, select the **DeepGuard (Python 3.12)** kernel from this e
 
 ## Local development
 
-Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from the repository root unless the command changes directory.
+Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from `04-Project/` unless the command changes directory.
 
 **Terminal 1 — Django**
 

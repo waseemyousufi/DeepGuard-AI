@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Implementation and verification · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><a href="../../../00-Start-Here.html">← Start here</a><span>DeepGuard AI &nbsp; / &nbsp; Implementation and verification</span></nav>
+<main class=""><h1 id="implementation-and-verification">Implementation and verification</h1>
+<h2 id="trace-a-prediction">Trace a prediction</h2>
+<ol>
+<li>The <a href="../../frontend/app/page.tsx">dashboard</a> requests a recorded file or submits a CSV through the <a href="../../frontend/app/api/[...path]/route.ts">Next.js proxy</a>.</li>
+<li><a href="../../backend/api/views.py">Django views</a> validate the request and call the <a href="../../backend/api/scoring.py">scoring adapter</a>.</li>
+<li>In <a href="../../engine.py">engine.py</a>, <code>read_flows</code> checks the input, <code>transform</code> orders the features, <code>score</code> applies each saved model and <code>decide</code> compares the score with its two thresholds.</li>
+<li>The API returns the decisions and, when labels are present, the evaluation. The <a href="../../app.py">original Streamlit app</a> calls the same engine directly. The <a href="../../verification/check_parity.py">parity check</a> compares both paths.</li>
+</ol>
+<h2 id="what-lives-where">What lives where</h2>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../app.py">app.py</a>, <a href="../../views.py">views.py</a>, <a href="../../design.css">design.css</a>, <code>.streamlit/</code>, <code>requirements.txt</code>, <a href="../../tests">tests/</a></td>
+<td>Original Streamlit prototype and engine tests, preserved in place</td>
+</tr>
+<tr>
+<td><a href="../../engine.py">engine.py</a></td>
+<td>Shared CSV validation, transformation, scoring, thresholds, decisions and evaluation</td>
+</tr>
+<tr>
+<td><a href="../../models">models/</a>, <a href="../../data">data/</a>, <a href="../../reports">reports/</a></td>
+<td>Frozen weights, preprocessing schema, test inputs and archived research results</td>
+</tr>
+<tr>
+<td><a href="..">docs/</a>, <a href="../../notebook">notebook/</a></td>
+<td>Research paper, presentation in PowerPoint and PDF, and offline evaluation notebook</td>
+</tr>
+<tr>
+<td><a href="../../run.json">run.json</a></td>
+<td>Experiment settings, versions, selected model and source URLs</td>
+</tr>
+<tr>
+<td><a href="../../backend/config">backend/config/</a>, <a href="../../backend/api">backend/api/</a></td>
+<td>Django configuration, DRF request validation and read-only scoring endpoints</td>
+</tr>
+<tr>
+<td><a href="../../frontend/app">frontend/app/</a></td>
+<td>Next.js App Router, page state, styling and same-origin API proxy</td>
+</tr>
+<tr>
+<td><a href="../../frontend/components">frontend/components/</a>, <a href="../../frontend/lib">frontend/lib/</a></td>
+<td>Dashboard views, shared controls, Zod contracts, formatting and CSV exports</td>
+</tr>
+<tr>
+<td><a href="../../backend/tests">backend/tests/</a>, <a href="../../frontend/tests">frontend/tests/</a>, <a href="../../verification">verification/</a></td>
+<td>API regression tests, Playwright workflows and direct Streamlit comparison</td>
+</tr>
+<tr>
+<td><a href="../../preserved.sha256">preserved.sha256</a></td>
+<td>Pre-migration checksums for 39 original files</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engine locates artifacts relative to its own file. Both interfaces use that same module and the same files. The backend scores the entire file before filtering or paging. It caches only the frozen bundle and the two bundled analyses. Uploads run in memory and return all three models' results in one response. No database, migrations, background workers or persistent upload directory are needed.</p>
+<h2 id="read-only-http-api">Read-only HTTP API</h2>
+<p>The table uses direct Django paths at <code>http://127.0.0.1:8008</code>. Through Next.js, use the same paths without the final slash. In Compose, only the Next.js port is published.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /api/models/</code></td>
+<td>Model IDs, names, exact T1/T2 values, primary model and validation targets</td>
+</tr>
+<tr>
+<td><code>GET /api/analysis/?source=sample&amp;model=Logistic</code></td>
+<td>Aligned flow columns, diagnostics, all scores, actions, totals and evaluations</td>
+</tr>
+<tr>
+<td><code>POST /api/analysis/</code></td>
+<td>Stateless multipart computation with one <code>file</code> and optional <code>model</code>. Returns the same structure, with no saved run</td>
+</tr>
+<tr>
+<td><code>GET /api/decisions/?source=test&amp;model=DNN&amp;action=Review&amp;page=1&amp;page_size=10</code></td>
+<td>Selected model's filtered count and ordered rows with ID, score and action</td>
+</tr>
+<tr>
+<td><code>GET /api/evaluation/?source=sample&amp;model=Autoencoder</code></td>
+<td>Selected model's metrics and recall by recorded attack category</td>
+</tr>
+<tr>
+<td><code>GET /api/downloads/&lt;filename&gt;</code></td>
+<td>Allowlisted sample or archived report with its original bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Built-in sources are <code>test</code> (default) and <code>sample</code>. Model IDs are <code>DNN</code> (default), <code>Logistic</code> and <code>Autoencoder</code>. The optional action filter accepts <code>Allow</code>, <code>Review</code> or <code>Simulate block</code>. Pages start at 1 and page size is 1–1,000. Uploaded files have no lookup ID. Their decisions and evaluations are in the POST response only. When labels are absent, <code>metrics</code> is null. An undefined individual rate is also null.</p>
+<p>Download names are <code>sample-flows.csv</code>, <code>features-only.csv</code>, <code>test-metrics.csv</code>, <code>validation.csv</code> and <code>unmatched-test.csv</code>. For example, with either local setup running, these requests go through the Next.js proxy.</p>
+<pre><code class="language-bash">curl -fsS http://127.0.0.1:3000/api/models
+curl -fsS 'http://127.0.0.1:3000/api/decisions?source=sample&amp;model=DNN&amp;action=Review'
+curl -fsS -F 'file=@data/features-only.csv' -F 'model=Autoencoder' http://127.0.0.1:3000/api/analysis
+</code></pre>
+<h2 id="tests-and-parity">Tests and parity</h2>
+<p>In the <a href="03-demo.html#local-development">activated Python 3.12 environment</a>, run the following from <code>04-Project/</code>. On macOS use <code>shasum -a 256 -c preserved.sha256</code> for the first check.</p>
+<pre><code class="language-bash">sha256sum -c preserved.sha256
+python -m unittest discover -s tests -v
+python -m backend.manage test backend.tests -v 2
+docker compose config --quiet
+</code></pre>
+<p>The Django tests also run inside the image with <code>docker compose run --rm --no-deps backend python -m backend.manage test backend.tests</code>. They compare decoded JSON with a separately loaded engine bundle, including full-file uploads, reordered fields, unlabeled inputs, single-class metrics and every archived test decision by ID.</p>
+<p>For the end-to-end comparison, start the web stack, install <code>verification/requirements.txt</code> and run the following. The script starts Streamlit's test driver internally. It supplies the features-only bytes at the file widget because Streamlit 1.54's test driver lacks a file-upload control. The original application handles validation, transformation and scoring.</p>
+<pre><code class="language-bash">python -m verification.check_parity --port 3000
+</code></pre>
+<p>The comparison requires <strong>exact equality</strong> of IDs, unrounded scores and decisions through Next.js and Django. The three files cover (82,332 + 12 + 12) × 3 = <strong>247,068 predictions</strong>. Test-set decisions checked against the original reports are shown below.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">Allow</th>
+<th style="text-align:right">Review</th>
+<th style="text-align:right">Simulate block</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNN</td>
+<td style="text-align:right">35,131</td>
+<td style="text-align:right">7,346</td>
+<td style="text-align:right">39,855</td>
+</tr>
+<tr>
+<td>Logistic</td>
+<td style="text-align:right">39,740</td>
+<td style="text-align:right">9,953</td>
+<td style="text-align:right">32,639</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td style="text-align:right">46,146</td>
+<td style="text-align:right">3,997</td>
+<td style="text-align:right">32,189</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="../../run.json">experiment record</a> describes the original Python 3.13 training environment. The application uses Python 3.12 and the recorded PyTorch, NumPy, pandas and scikit-learn versions. Different CPU kernels, thread counts or library versions can change low-order score digits near a threshold. The historical report files retain their original values.</p>
+<p>Run the browser tests against the running stack. The browser suite exercises all four views, alert status isolation, CSV downloads, valid and invalid uploads, and a phone-sized layout.</p>
+<pre><code class="language-bash">cd frontend
+npm ci
+npm run typecheck
+npm run build
+npx playwright install chromium
+npm test
+</code></pre>
+<p>If Chrome is already installed, skip the browser download and run <code>PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/google-chrome npm test</code>. Override <code>BASE_URL</code> for another local dashboard port.</p>
+<p><a href="../../README.html">Back to the project overview</a></p>
+</main><footer><a href="../../../00-Start-Here.html">← Start here</a><a href="#top">Back to top ↑</a></footer></body></html>

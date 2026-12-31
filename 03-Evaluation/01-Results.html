@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Evaluation results · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><a href="../00-Start-Here.html">← Start here</a><span>DeepGuard AI &nbsp; / &nbsp; Evaluation results</span></nav>
+<main class=""><h1 id="evaluation-results">Evaluation results</h1>
+<p><strong>All three models exceeded both false-alarm limits on the test split.</strong> The DNN had the highest recall. The autoencoder raised the fewest false alerts, and logistic regression proposed the fewest false blocks.</p>
+<blockquote>
+<p>The <a href="../01-Paper/DeepGuard-IEEE-Revised-Title.pdf">paper</a> and <a href="../02-Presentation/DeepGuard-AI.pdf">slides</a> describe an earlier run. They report 91.64% DNN recall and 15.51% false alerts. Use the results below when comparing the dashboard with the <a href="02-Notebook.html">replay notebook</a>.</p>
+</blockquote>
+<h2 id="compare-the-models">Compare the models</h2>
+<p>The <a href="../04-Project/reports/test-metrics.csv">test results</a> below correspond to the weights in this repository. Recall measures the share of attacks flagged. Both false rates use all 37,000 normal flows as their denominator.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">Precision</th>
+<th style="text-align:right">Recall</th>
+<th style="text-align:right">F1</th>
+<th style="text-align:right">False alerts</th>
+<th style="text-align:right">False simulated blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNN</td>
+<td style="text-align:right">87.95%</td>
+<td style="text-align:right">91.58%</td>
+<td style="text-align:right">89.73%</td>
+<td style="text-align:right">15.37%</td>
+<td style="text-align:right">3.38%</td>
+</tr>
+<tr>
+<td>Logistic</td>
+<td style="text-align:right">88.89%</td>
+<td style="text-align:right">83.52%</td>
+<td style="text-align:right">86.12%</td>
+<td style="text-align:right">12.79%</td>
+<td style="text-align:right">1.43%</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td style="text-align:right">90.53%</td>
+<td style="text-align:right">72.26%</td>
+<td style="text-align:right">80.37%</td>
+<td style="text-align:right">9.26%</td>
+<td style="text-align:right">3.58%</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the DNN, the false-alert rate rose from 5% on validation to 15.37% on the test split. The false simulated-block rate rose from 1% to 3.38%. The <a href="../04-Project/reports/validation.csv">validation report</a> records the original cutoffs at full precision.</p>
+<p><img alt="Validation and test recall and false-alert rates for all three models" src="../04-Project/reports/validation-test.png"/></p>
+<h2 id="read-the-decision-counts">Read the decision counts</h2>
+<p>The DNN flagged 47,201 flows. The <a href="../04-Project/reports/policy-outcomes.csv">policy totals</a> show how those decisions break down.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>DNN decision</th>
+<th style="text-align:right">Normal flows</th>
+<th style="text-align:right">Attack flows</th>
+<th style="text-align:right">All flows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Allow</td>
+<td style="text-align:right">31,313</td>
+<td style="text-align:right">3,818</td>
+<td style="text-align:right">35,131</td>
+</tr>
+<tr>
+<td>Review</td>
+<td style="text-align:right">4,436</td>
+<td style="text-align:right">2,910</td>
+<td style="text-align:right">7,346</td>
+</tr>
+<tr>
+<td>Simulate block</td>
+<td style="text-align:right">1,251</td>
+<td style="text-align:right">38,604</td>
+<td style="text-align:right">39,855</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recall is 41,514 detected attacks divided by 45,332 attacks. The false-alert rate counts both Review and Simulate block among the 37,000 normal flows. The false simulated-block rate counts only the 1,251 normal flows at or above the stricter cutoff.</p>
+<p>When the analysis excludes test inputs matching earlier data, DNN recall falls to <strong>90.07%</strong> and its false-alert rate remains <strong>14.91%</strong>. See the <a href="../04-Project/reports/unmatched-test.csv">unmatched-input comparison</a>. The <a href="../04-Project/reports/recall-by-category.csv">category breakdown</a> shows why a single recall value can be misleading. The DNN detected 99.84% of Generic attacks and 47.26% of Fuzzers attacks.</p>
+<h2 id="find-a-report">Find a report</h2>
+<p>This index covers all <a href="../04-Project/reports">23 archived reports</a>.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How did performance change across splits and attack families?</td>
+<td><a href="../04-Project/reports/validation.csv">Validation cutoffs</a> · <a href="../04-Project/reports/test-metrics.csv">Test metrics</a> · <a href="../04-Project/reports/unmatched-test.csv">Unmatched test inputs</a> · <a href="../04-Project/reports/recall-by-category.csv">Recall by category</a></td>
+</tr>
+<tr>
+<td>What did each model decide?</td>
+<td><a href="../04-Project/reports/DNN-decisions.csv">DNN</a> · <a href="../04-Project/reports/Logistic-decisions.csv">Logistic</a> · <a href="../04-Project/reports/Autoencoder-decisions.csv">Autoencoder</a> · <a href="../04-Project/reports/policy-outcomes.csv">DNN policy totals</a> · <a href="../04-Project/reports/open-alerts.csv">Open alerts</a> · <a href="../04-Project/reports/flow-dashboard.png">Dashboard snapshot</a></td>
+</tr>
+<tr>
+<td>How did training progress?</td>
+<td><a href="../04-Project/reports/loss-curves.png">Loss curves</a> · <a href="../04-Project/reports/DNN-loss.csv">DNN loss</a> · <a href="../04-Project/reports/Logistic-loss.csv">Logistic loss</a> · <a href="../04-Project/reports/Autoencoder-loss.csv">Autoencoder loss</a></td>
+</tr>
+<tr>
+<td>What was in the training data?</td>
+<td><a href="../04-Project/reports/input-schema.csv">Schema</a> · <a href="../04-Project/reports/quality.csv">Quality checks</a> · <a href="../04-Project/reports/class-balance.csv">Class balance</a> · <a href="../04-Project/reports/training-categories.csv">Category counts</a> · <a href="../04-Project/reports/training-distribution.png">Distribution</a> · <a href="../04-Project/reports/label-conflicts.csv">Label conflicts</a> · <a href="../04-Project/reports/partitions.csv">Partitions</a></td>
+</tr>
+<tr>
+<td>How fast was inference in the recorded experiment?</td>
+<td><a href="../04-Project/reports/latency.csv">Latency measurements</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../04-Project/docs/guides/03-demo.html">Next — Run the dashboard or notebook →</a></p>
+</main><footer><a href="../00-Start-Here.html">← Start here</a><a href="#top">Back to top ↑</a></footer></body></html>
