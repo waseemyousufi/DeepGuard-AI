@@ -10,7 +10,7 @@ Can three intrusion detectors keep false alarms within the limits set during val
 
 | Folder | Open on GitHub |
 | --- | --- |
-| [01 · Paper](01-Paper/) | [Read the nine-page paper](01-Paper/DeepGuard-IEEE-Revised-Title.pdf) · [Study design and dataset](04-Project/docs/guides/01-study.md) |
+| [01 · Paper](01-Paper/) | [Read the nine-page paper](01-Paper/DeepGuard-AI.pdf) · [Study design and dataset](04-Project/docs/guides/01-study.md) |
 | [02 · Presentation](02-Presentation/) | [View the 15 slides](02-Presentation/DeepGuard-AI.pdf) · [PowerPoint with speaker notes](02-Presentation/DeepGuard-AI.pptx) |
 | [03 · Evaluation](03-Evaluation/) | [Compare results and browse all 23 reports](04-Project/docs/guides/02-results.md) · [Review the notebook outputs](04-Project/notebook/DeepGuard-AI.ipynb) |
 | [04 · Project](04-Project/) | [Application overview](04-Project/README.md) · [Run the demo](04-Project/docs/guides/03-demo.md) · [Code and tests](04-Project/docs/guides/04-code-and-tests.md) |
