@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Run DeepGuard AI · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><a href="../../../00-Start-Here.html">← Start here</a><span>DeepGuard AI &nbsp; / &nbsp; Run DeepGuard AI</span></nav>
+<main class=""><h1 id="run-deepguard-ai">Run DeepGuard AI</h1>
+<p>Choose the <a href="#quick-start">Docker dashboard</a>, the <a href="#replay-notebook">Python notebook</a> or a <a href="#local-development">local development setup</a>. Both interfaces only score recorded files. They never capture traffic or change firewall rules.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>The repository includes three dataset files, five model files and 23 reports. A fresh clone is ready for inference without a separate data download or training step. To run the web dashboard, install Git and Docker with the Compose plugin.</p>
+<p>If you already have a copy, open a terminal in <code>04-Project/</code> next to <code>docker-compose.yml</code> and skip the first two commands.</p>
+<pre><code class="language-bash">git clone https://github.com/waseemyousufi/DeepGuard-AI.git
+cd DeepGuard-AI/04-Project
+sha256sum -c preserved.sha256
+docker compose up --build -d --wait
+docker compose ps
+</code></pre>
+<p>On macOS, use <code>shasum -a 256 -c preserved.sha256</code>. The <a href="../../preserved.sha256">checksum manifest</a> covers the 31 files in <code>data/</code>, <code>models/</code> and <code>reports/</code> plus eight original source and configuration files. All 39 checks should pass. The paper, presentation and replay notebook were added later and are outside this manifest. The first Docker build downloads pinned dependencies, including CPU PyTorch. For a setup without Docker, see <a href="#local-development">Local development</a>.</p>
+<p>Open <a href="http://127.0.0.1:3000">DeepGuard on localhost</a>. The dashboard starts on the 82,332-row test set with the validation-selected DNN.</p>
+<p>Use <code>DEEPGUARD_PORT=3100 docker compose up --build -d --wait</code> to change the host port. Inspect logs with <code>docker compose logs -f backend frontend</code>. Stop the stack with <code>docker compose down</code>.</p>
+<details>
+<summary>Troubleshooting a permission error when stopping Docker</summary>
+<p>If Docker reports <code>permission denied</code> while stopping a running container, the following commands request a graceful exit from each service inside its own container. Once both have exited, retry cleanup.</p>
+<pre><code class="language-bash">docker compose exec -T frontend node -e "process.kill(1, 'SIGTERM')"
+docker compose exec -T backend python -c "import os, signal; os.kill(1, signal.SIGTERM)"
+docker compose ps -a
+docker compose down
+</code></pre>
+</details>
+<h2 id="follow-one-flow-through-the-dashboard">Follow one flow through the dashboard</h2>
+<ol>
+<li>Under <strong>Overview</strong>, choose the <strong>12-flow sample</strong>, keep <strong>DNN</strong> selected and enter flow ID <strong>254</strong>. The expected decision is <strong>Review</strong>.</li>
+<li>In <strong>Alert Review</strong>, compare the three model decisions for that flow, then mark the alert reviewed.</li>
+<li>In <strong>Exports</strong>, download <strong>Open alerts</strong>. Flow 254 should have left the DNN queue. Its original decision remains in the full decision log.</li>
+<li>Choose the <strong>UNSW-NB15 test set</strong> and open <strong>Evaluation</strong>. Compare the DNN figures with <a href="../../reports/test-metrics.csv">the saved test results</a>. The 12-row sample has a different class mix.</li>
+</ol>
+<h2 id="working-with-recorded-flows">Working with recorded flows</h2>
+<ul>
+<li><strong>Overview</strong> shows decision counts, the decision mix over up to 52 consecutive groups, a flow inspector and a 10-row paginated log. Select a row or enter its numeric ID.</li>
+<li><strong>Alert Review</strong> filters open or reviewed alerts and compares the same flow across models. Flags live in browser memory for the current file, separately per model. Changing files or refreshing clears them.</li>
+<li><strong>Evaluation</strong> computes metrics from the current file's labels. T1 counts Review and Simulate block as alerts. T2 is the simulated-block threshold. Missing denominators or classes display as N/A. The validation targets come from <code>run.json</code> and never adjust the cutoffs.</li>
+<li><strong>Exports</strong> provides all decisions, open alerts, aggregate metrics, both example files and three original evaluation reports. Decision CSVs omit labels and raw features. Rates in CSVs are fractions.</li>
+</ul>
+<p>Choose <strong>Upload CSV</strong> to analyze a UTF-8 table with the 42 fields in the local template <code>data/features-only.csv</code>. The limits are 36 MiB and 200,000 rows. Headers must be unique. Optional <code>id</code>, <code>label</code> and <code>attack_cat</code> are excluded from the model inputs. IDs must be unique non-negative integers of up to 15 digits. Omitting them generates sequential IDs starting at 1. Labels must be 0 for normal or 1 for attack. Unlabeled files still support prediction and review.</p>
+<p>The saved schema in <code>models/preprocessing.json</code> defines 39 numeric transformations and 154 categorical indicators in a fixed order. Unknown categories produce zero indicator blocks. Values outside the training range stay unclipped. Expand <strong>Input checks &amp; model details</strong> for counts and full-precision cutoffs. Only scores from the same model share a scale.</p>
+<h2 id="replay-notebook">Replay notebook</h2>
+<p>Open <a href="../../../03-Evaluation/02-Notebook.html">DeepGuard-AI.ipynb</a> to review the saved tables and figure on GitHub. This inference-only notebook verifies the original checksums, scores the bundled test CSV with all three frozen models and compares all 246,996 decisions with the archived reports.</p>
+<p>To run it locally, use a Python 3.12 environment from <code>04-Project/</code>.</p>
+<pre><code class="language-bash">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt ipykernel==7.4.0
+python -m ipykernel install --sys-prefix --name deepguard --display-name "DeepGuard (Python 3.12)"
+</code></pre>
+<p>In Jupyter or VS Code, select the <strong>DeepGuard (Python 3.12)</strong> kernel from this environment and run all cells. The notebook reads the repository files locally and displays aggregate results.</p>
+<h2 id="local-development">Local development</h2>
+<p>Use CPython 3.12 (tested with 3.12.16) and Node.js 22 (tested with 22.22.1). The commands below use a POSIX shell. Keep any existing Streamlit virtual environment separate. Run from <code>04-Project/</code> unless the command changes directory.</p>
+<p><strong>Terminal 1 — Django</strong></p>
+<pre><code class="language-bash">python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m backend.manage check
+python -m backend.manage runserver 127.0.0.1:8008
+</code></pre>
+<p><strong>Terminal 2 — Next.js</strong></p>
+<pre><code class="language-bash">cd frontend
+npm ci
+npm run dev -- --hostname 127.0.0.1 --port 3000
+</code></pre>
+<p>Open <a href="http://127.0.0.1:3000">the local dashboard</a>. To use another backend origin, set <code>DEEPGUARD_API_URL</code> in the Next.js server environment, for example <code>http://127.0.0.1:8008</code>. This URL stays on the server. Django accepts loopback and the Compose service name by default. Set <code>DJANGO_ALLOWED_HOSTS</code> to a comma-separated list of backend hostnames when changing that topology.</p>
+<p><strong>Run the original Streamlit application</strong></p>
+<p>The original <code>python -m streamlit run app.py</code> entry point is unchanged. To compare both applications in the same Python 3.12 environment, install the combined pins and apply the original one-thread CPU setting to every Streamlit rerun.</p>
+<pre><code class="language-bash">source .venv/bin/activate
+python -m pip install -r verification/requirements.txt
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 python -m streamlit run app.py
+</code></pre>
+<p>The original dashboard listens on <a href="http://127.0.0.1:8501">127.0.0.1:8501</a>. The commands leave the pre-existing <code>venv/</code> and the original requirements file unchanged.</p>
+<h2 id="deployment-notes">Deployment notes</h2>
+<p>Compose runs Gunicorn and the standalone Next.js server as non-root users with Linux capabilities dropped. The backend filesystem is read-only except for temporary process files in memory. The model, dataset and report files are copied into the backend image at build time. Run the checksum check before building. Rebuild and rerun parity checks when changing dependencies.</p>
+<p>The default deployment binds only to loopback and has no built-in authentication. For a shared deployment, put an authenticated TLS reverse proxy in front of Next.js and restrict access to trusted users. Keep Django private. Configure request limits for the 36 MiB CSV plus multipart overhead and allow enough time and memory to score an entire file. Avoid logging upload bodies or response data. A single Gunicorn worker limits concurrent memory use. The first load includes the full test-set analysis.</p>
+<p><a href="04-code-and-tests.html">Next — Inspect the code, API and tests →</a></p>
+</main><footer><a href="../../../00-Start-Here.html">← Start here</a><a href="#top">Back to top ↑</a></footer></body></html>

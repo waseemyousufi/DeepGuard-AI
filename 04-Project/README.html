@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Project overview · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><a href="../00-Start-Here.html">← Start here</a><span>DeepGuard AI &nbsp; / &nbsp; Project overview</span></nav>
+<main class=""><h1 id="deepguard-ai">DeepGuard AI</h1>
+<p><strong>Can intrusion detectors keep false alarms within the limits set during validation?</strong> On 82,332 recorded UNSW-NB15 test flows, all three models exceeded both limits. The deep neural network (DNN) detected the most attacks, but it also flagged 15.37% of normal flows against a 5% target.</p>
+<p><a href="../01-Paper/DeepGuard-IEEE-Revised-Title.pdf">Research paper (PDF)</a> · <a href="../02-Presentation/DeepGuard-AI.pdf">Slides (PDF)</a> · <a href="../02-Presentation/DeepGuard-AI.pptx">PowerPoint with notes</a> · <a href="../03-Evaluation/02-Notebook.html">Evaluation notebook</a></p>
+<h2 id="suggested-reading-order">Suggested reading order</h2>
+<p>Start with the paper or slides. The first two guides and the saved notebook outputs can be reviewed on GitHub without installing anything.</p>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Guide</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="../01-Paper/Study.html">Study and methods</a></td>
+<td>How the dataset was split and how each model turns a score into a decision</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../03-Evaluation/01-Results.html">Results and supporting reports</a></td>
+<td>Which attacks were detected, how many normal flows triggered alerts and where to check all 23 reports</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="docs/guides/03-demo.html">Dashboard walkthrough</a></td>
+<td>How to follow flow 254 from slide 13 through the dashboard and compare the three decisions</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="docs/guides/04-code-and-tests.html">Implementation and tests</a></td>
+<td>How both dashboards use the same Python engine and how to verify prediction parity</td>
+</tr>
+</tbody>
+</table></div>
+<p>In VS Code, open <a href="DeepGuard.code-workspace">DeepGuard.code-workspace</a> for a numbered Explorer view. It groups the project by purpose and hides local environments, downloaded dependencies and caches.</p>
+<h2 id="research-paper">Research paper</h2>
+<p>M. Waseem Yousufi, <a href="../01-Paper/DeepGuard-IEEE-Revised-Title.pdf"><em>Evaluating DeepGuard’s Intrusion Detection Thresholds on UNSW-NB15</em></a>, Afghan International Islamic University, 16 December 2026. The paper is nine pages long.</p>
+<p><strong>Which numbers should I cite?</strong> The paper and slides describe an earlier run with 91.64% DNN recall and 15.51% false alerts. The <a href="models">saved models</a> and <a href="reports/test-metrics.csv">test report</a> in this repository give 91.58% and 15.37%. Use the table below when checking the application.</p>
+<h2 id="evaluation-reports">Evaluation reports</h2>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">Attacks detected (recall)</th>
+<th style="text-align:right">False alerts</th>
+<th style="text-align:right">False simulated blocks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNN</td>
+<td style="text-align:right">91.58%</td>
+<td style="text-align:right">15.37%</td>
+<td style="text-align:right">3.38%</td>
+</tr>
+<tr>
+<td>Logistic regression</td>
+<td style="text-align:right">83.52%</td>
+<td style="text-align:right">12.79%</td>
+<td style="text-align:right">1.43%</td>
+</tr>
+<tr>
+<td>Autoencoder</td>
+<td style="text-align:right">72.26%</td>
+<td style="text-align:right">9.26%</td>
+<td style="text-align:right">3.58%</td>
+</tr>
+<tr>
+<td>Validation limit</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">≤ 5%</td>
+<td style="text-align:right">≤ 1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The DNN flagged 41,514 of 45,332 attacks. Among 37,000 normal flows, 5,687 triggered alerts and 1,251 reached the simulated-block threshold. <strong>All blocking is simulated.</strong> DeepGuard analyzes recorded CSV files and never captures live traffic or changes firewall rules.</p>
+<p><a href="reports/validation.csv">Validation thresholds</a> · <a href="reports/test-metrics.csv">Test metrics</a> · <a href="reports/policy-outcomes.csv">Decision counts</a> · <a href="../03-Evaluation/01-Results.html#find-a-report">Index of all reports</a></p>
+<h2 id="replay-notebook">Replay notebook</h2>
+<p>Open <a href="../03-Evaluation/02-Notebook.html">DeepGuard-AI.ipynb</a> to inspect the saved charts and tables. To repeat the analysis, follow the <a href="docs/guides/03-demo.html#replay-notebook">Python 3.12 setup</a>. The notebook scores all 82,332 test flows with three frozen models and checks 246,996 decisions against the archived reports. The original training code and training CSV are outside this repository.</p><p><a download="" href="notebook/DeepGuard-AI.ipynb">Download the original notebook (.ipynb)</a></p>
+<h2 id="quick-start">Quick start</h2>
+<p>From <code>04-Project/</code>, the folder containing <code>docker-compose.yml</code>, run the following with Docker Compose installed.</p>
+<pre><code class="language-bash">sha256sum -c preserved.sha256
+docker compose up --build -d --wait
+</code></pre>
+<p>On macOS use <code>shasum -a 256 -c preserved.sha256</code>. Open <a href="http://127.0.0.1:3000">the dashboard</a>, select <strong>12-flow sample</strong> and inspect <strong>flow 254</strong> with the DNN. Expect <strong>Review</strong>. Stop the application with <code>docker compose down</code>.</p>
+<p><a href="docs/guides/03-demo.html#quick-start">Setup and troubleshooting</a> · <a href="docs/guides/03-demo.html#local-development">Streamlit and local development</a> · <a href="docs/guides/04-code-and-tests.html#read-only-http-api">API</a> · <a href="docs/guides/04-code-and-tests.html#tests-and-parity">Tests</a> · <a href="docs/guides/03-demo.html#deployment-notes">Deployment</a></p>
+<h2 id="what-lives-where">What lives where</h2>
+<div class="sheet" tabindex="0"><table>
+<thead>
+<tr>
+<th>Material</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paper and presentation</td>
+<td><a href="../01-Paper/DeepGuard-IEEE-Revised-Title.pdf">Research paper</a> · <a href="../02-Presentation/DeepGuard-AI.pdf">15 slides</a> · <a href="../02-Presentation/DeepGuard-AI.pptx">Editable deck</a></td>
+</tr>
+<tr>
+<td>Dataset</td>
+<td><a href="data/UNSW_NB15_testing-set.csv">Test split</a> · <a href="data/sample-flows.csv">12 example flows</a> · <a href="data/features-only.csv">Upload template</a></td>
+</tr>
+<tr>
+<td>Trained models</td>
+<td><a href="models/dnn.npz">DNN</a> · <a href="models/logistic.npz">Logistic</a> · <a href="models/autoencoder.npz">Autoencoder</a> · <a href="models/preprocessing.json">Preprocessing</a> · <a href="models/manifest.json">Manifest</a></td>
+</tr>
+<tr>
+<td>Experiment</td>
+<td><a href="run.json">Settings</a> · <a href="reports">Results</a> · <a href="notebook">Notebook</a> · <a href="preserved.sha256">Original checksums</a></td>
+</tr>
+<tr>
+<td>Application</td>
+<td><a href="engine.py">Scoring engine</a> · <a href="app.py">Original Streamlit app</a> · <a href="backend">Django API</a> · <a href="frontend">Next.js dashboard</a></td>
+</tr>
+<tr>
+<td>Verification</td>
+<td><a href="tests">Engine tests</a> · <a href="backend/tests">API tests</a> · <a href="frontend/tests">Browser tests</a> · <a href="verification">Prediction comparison</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="data-attribution">Data attribution</h2>
+<p>The <a href="https://research.unsw.edu.au/projects/unsw-nb15-dataset">UNSW-NB15 dataset</a> was developed at UNSW Canberra. See the <a href="../01-Paper/Study.html#dataset">dataset sources and split sizes</a> and <a href="../01-Paper/Study.html#data-attribution">full references</a>. These results describe the benchmark. They do not establish that automatic blocking would be safe on a live network.</p>
+</main><footer><a href="../00-Start-Here.html">← Start here</a><a href="#top">Back to top ↑</a></footer></body></html>

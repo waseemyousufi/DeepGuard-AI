@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file: data:">
+<title>Research guide · DeepGuard AI</title><style>
+:root {color-scheme:light;--ink:#142e43;--teal:#006d68;--line:#ccdcde;}
+* {box-sizing:border-box}
+body {margin:0; font:1.03rem/1.64 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:#f6f9f9}
+nav,main,footer {width:min(900px,100%);margin:auto;padding-inline:clamp(1rem,5vw,3.25rem)}
+nav,footer {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;font-size:.91rem;padding-block:1.2rem;font-weight:600}
+main {background:white;border-top:4px solid var(--teal);padding-block:clamp(1.4rem,4vw,2.7rem);border-bottom:1px solid var(--line)}
+a,summary {color:var(--teal);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover,summary:hover {text-decoration:underline;text-decoration-thickness:2px}
+a:focus-visible,summary:focus-visible,pre:focus-visible {outline:3px solid #bb6d11;outline-offset:3px}
+h1,h2 {line-height:1.2;text-wrap:balance;letter-spacing:-.025em}
+h1 {font-size:clamp(1.8rem,4.4vw,2.65rem);margin:0}
+h1+p {font-size:.98rem;color:var(--teal);margin:.75rem 0 1.6rem}
+h2 {font-size:clamp(1.24rem,3vw,1.54rem);margin:2.4rem 0 .7rem;padding-top:1.75rem;border-top:1px solid var(--line)}
+p {margin:.88rem 0}
+summary {cursor:pointer;font-weight:600;font-size:.93rem;padding:.5rem 0}
+pre {margin:.4rem 0 1.3rem;max-width:100%;overflow:auto;background:#ecf5f4;border-left:3px solid var(--teal);font: .91rem/1.58 ui-monospace,Menlo,Consolas,monospace;padding:1rem}
+details pre {border:1px solid var(--line);background:#f8fafa;font-size:.86rem}
+code {font:inherit}
+figure {margin:1.4rem 0}
+img {display:block;width:100%;height:auto}
+@media (max-width:560px) {pre {font-size:.82rem;padding:.7rem} body {font-size:1rem}}
+@media print {
+ @page {margin:14mm}
+ body {font-size:10.5pt;background:white}
+ nav,footer,details:not([open]) {display:none}
+ main {border:0;max-width:none;padding:0}
+ h1 {font-size:21pt} h2 {font-size:14pt;margin-top:1.2rem;padding-top:.75rem}
+ h1,h2,summary {break-after:avoid} figure,pre {break-inside:avoid}
+ pre {font-size:8.7pt;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible}
+ a {color:inherit} p {widows:3;orphans:3}
+}
+
+body{font-size:1rem;line-height:1.6}
+a{font-weight:550;overflow-wrap:anywhere}a:hover{color:#004c49}
+p,li,td{overflow-wrap:anywhere}main{background:#fff}
+h1+p{color:var(--ink);font-size:1.06rem}h1{letter-spacing:-.04em}
+pre code{font-size:inherit}code{font: .9em ui-monospace,Consolas,monospace}
+p code,li code,td code{background:#edf3f4;padding:.07em .18em;border-radius:.2em}
+th,td{font-variant-numeric:tabular-nums;padding:10px 12px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}
+thead{background:#e8f3f2}th{color:#114844}table{font-size:.92rem;width:100%;border-spacing:0}
+.sheet{overflow-x:auto;margin:1.3rem 0}td:first-child{min-width:105px}th:not(:last-child){min-width:76px}
+details{padding:.5rem 1rem;background:#f6f9fa}
+blockquote{margin:1.5rem 0;padding:.1rem 1.2rem;background:#fdf6ea;border-left:3px solid #b7752b}
+li{margin:.55rem 0} nav{align-items:center}nav span{color:#435d68;font-weight:500}
+.start{padding-block:clamp(20px,4vw,40px)}
+.start h1{margin:0;font-size:clamp(2.25rem,6vw,3.8rem);letter-spacing:-.05em}
+.start h1+p{color:#395462;max-width:100%;text-wrap:balance;line-height:1.4;font-size:clamp(1.12rem,3.3vw,1.42rem);margin:.5rem 0 1.3rem}
+.start .author{font-size:.94rem;margin:0 0 1.7rem;color:#395462}
+.start .label{font-weight:750;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 .55rem}
+.index{margin:0;padding:0;list-style:none}.index li{margin:0;padding:1.18rem 0;border-top:1px solid var(--line);display:grid;grid-template-columns:2.9rem 1fr;gap:.6rem}
+.n{font-size:1.28rem;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:650;color:var(--teal);line-height:1.4}
+.index h2{font-size:1.18rem;margin:0;padding:0;border:0;line-height:1.45}
+.index p{font-size:.965rem;margin:.12rem 0 .36rem;line-height:1.45;color:#3d5662}
+.links{display:flex;gap:.35rem 1.3rem;flex-wrap:wrap;font-size:.93rem}
+.links a{font-weight:650}
+.start .note{font-size:.94rem;background:#ebf6f5;border-left:3px solid var(--teal);padding:1rem 1.15rem;line-height:1.55;margin:.4rem 0 0}
+@media(max-width:560px){.index li{grid-template-columns:1.8rem 1fr;gap:.5rem}.n{font-size:1.07rem}.index h2{font-size:1.13rem}.links{gap:.45rem 1rem}nav{font-size:.84rem}th,td{padding:8px}.start .note{padding:.8rem}}
+@media print{.sheet{overflow:visible}table{font-size:8pt;table-layout:fixed}th,td{min-width:0!important;padding:4px}tr,.index li{break-inside:avoid}.start h1{font-size:29pt} .index li{padding:.6rem 0}.start{padding:0}body{font-size:10pt} .start .author{margin-bottom:1rem}.start .note{font-size:10pt} }
+</style></head><body id="top">
+<nav aria-label="Research submission"><span>DeepGuard AI</span><span>Research submission &nbsp; / &nbsp; December 2026</span></nav>
+<main class="start"><p class="label">Research guide</p><h1>DeepGuard AI</h1>
+<p>Evaluating intrusion detection thresholds on UNSW&#8209;NB15</p>
+<p class="author"><strong>M. Waseem Yousufi</strong> · Afghan International Islamic University</p><ol class="index"><li><span class="n">01</span><div><h2>Research paper</h2><p>Can thresholds chosen on validation data keep false alarms within their limits on the test set?</p><div class="links"><a href="01-Paper/DeepGuard-IEEE-Revised-Title.pdf">Read the paper · 9 pages</a><a href="01-Paper/Study.html">Study and methods</a></div></div></li><li><span class="n">02</span><div><h2>Presentation</h2><p>Follow the model comparison and the example of flow 254 on slide 13.</p><div class="links"><a href="02-Presentation/DeepGuard-AI.pdf">View 15 slides · PDF</a><a href="02-Presentation/DeepGuard-AI.pptx">PowerPoint with speaker notes</a></div></div></li><li><span class="n">03</span><div><h2>Evaluation</h2><p>Compare the three detectors and inspect the saved notebook outputs without installing Python.</p><div class="links"><a href="03-Evaluation/01-Results.html">Results and 23 reports</a><a href="03-Evaluation/02-Notebook.html">Read the notebook</a></div></div></li><li><span class="n">04</span><div><h2>Working project</h2><p>Run the dashboard, inspect the scoring code or repeat the evaluation with the saved weights.</p><div class="links"><a href="04-Project/README.html">Project overview</a><a href="04-Project/docs/guides/03-demo.html">Run the demo</a><a href="04-Project/docs/guides/04-code-and-tests.html">Code and tests</a></div></div></li></ol><p class="note"><strong>Which run am I reading?</strong> The paper and slides report 91.64% DNN recall and a 15.51% false-alert rate. The included models produce 91.58% and 15.37% respectively. Both runs exceeded the 5% false-alert limit.</p></main><footer><span>Recorded network flows only · All blocking is simulated</span><a href="#top">Back to top ↑</a></footer></body></html>

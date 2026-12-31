@@ -1,4 +1,4 @@
-"""Run from the repository root with python -m backend.manage."""
+"""Run from 04-Project/ with python -m backend.manage."""
 
 import os
 import sys

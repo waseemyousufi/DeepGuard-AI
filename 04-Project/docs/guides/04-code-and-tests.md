@@ -51,7 +51,7 @@ curl -fsS -F 'file=@data/features-only.csv' -F 'model=Autoencoder' http://127.0.
 
 ## Tests and parity
 
-In the [activated Python 3.12 environment](03-demo.md#local-development), run the following from the root. On macOS use `shasum -a 256 -c preserved.sha256` for the first check.
+In the [activated Python 3.12 environment](03-demo.md#local-development), run the following from `04-Project/`. On macOS use `shasum -a 256 -c preserved.sha256` for the first check.
 
 ```bash
 sha256sum -c preserved.sha256
