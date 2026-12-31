@@ -1,0 +1,4 @@
+Observation,Rows,Disposition
+Unspecified service,94168,Keep as a category
+FTP login outside 0 and 1,22,Preserve raw counts
+Matching FTP fields,175341,Review redundancy

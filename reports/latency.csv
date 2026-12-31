@@ -1,0 +1,4 @@
+Model,Calls,Median ms,P95 ms,Action differences
+DNN,2000,0.0721945,0.10531505,0
+Logistic,2000,0.0238305,0.04335849999999998,0
+Autoencoder,2000,0.08809,0.160836,0
